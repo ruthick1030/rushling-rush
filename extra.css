@@ -127,3 +127,45 @@ html,body{overscroll-behavior:none}
 .gd-key{margin:.7rem 0 0;font-size:.66rem;line-height:1.6;color:#8b959f;text-align:center}
 .gd-share{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
 .gd-share button{margin:.3rem 0 0}
+
+/* Start screen on one page (no scrolling): picture and title, then nickname, Start running, Groups and a "How to play" link.
+   The instructions open in #howto. Portrait: one column. Landscape (the iPhone app is landscape-only): picture left, menu right. */
+#opening .home{width:min(60rem,100%);padding:0}
+#opening .home-art .tag{margin-bottom:.2rem}
+#opening #hero{width:min(300px,100%,calc(30svh*1.6));margin:0 auto -.4rem}
+#opening .mt-main{font-size:clamp(2rem,min(10vw,7svh),4.4rem)}
+#opening .mt-sub{margin-top:.3rem;font-size:clamp(.7rem,min(2.6vw,2svh),1rem)}
+#opening h1.movie-title{margin:.2rem 0 .5rem}
+#opening .home-menu{width:min(25rem,100%);margin:0 auto}
+#opening .score-menu{margin:0 auto .55rem}
+#opening .score-menu .fine{margin:.3rem 0 0}
+#opening #start{display:block;width:100%;font-size:1.15rem;padding:.8rem 1rem}
+#opening .group-cta{margin:.5rem auto 0;padding:.6rem 1.3rem}
+#opening .record-option{margin:.45rem auto 0;font-size:.82rem}
+#opening #leaderStatus{margin:.45rem 0 0}
+#opening .leaderboard{margin:.2rem 0 0}
+.home-links{margin:.5rem 0 0;font-size:.85rem;color:#b9cbc6}
+.link-btn{padding:0;border:0;background:none;color:#d2ff72;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+#opening .home-menu>.fine{margin:.35rem 0 0}
+#opening .safety{margin-top:.5rem;padding:.35rem .6rem;font-size:.62rem!important;line-height:1.35}
+.how-modal{width:min(44rem,100%);max-width:44rem;max-height:calc(100svh - 2rem);overflow-y:auto;text-align:center}
+.how-modal h2{font-size:clamp(1.8rem,4vw,2.4rem)!important;margin:.3rem 0 .6rem!important}
+.how-modal>p{margin:.5rem 0}
+.how-modal .safety-full{margin-top:.6rem;padding:.55rem .7rem;border:1px solid #ff8a7a66;border-radius:.6rem;background:#ff8a7a14}
+.how-modal #howClose{margin-top:.8rem;min-width:9rem}
+@media (orientation:landscape) and (min-width:560px){
+  #opening .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(17rem,24rem);gap:clamp(1rem,3vw,2.5rem);align-items:center}
+  #opening #hero{width:min(100%,380px,calc((100svh - 9.5rem)*1.6))}
+  #opening .mt-main{font-size:clamp(1.8rem,min(6vw,12svh),4.6rem)}
+  #opening .mt-sub{font-size:clamp(.65rem,min(1.6vw,3.6svh),1rem)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #opening .score-menu label{display:none}
+  #opening .nick select,#opening .nick-own{padding:.45rem .5rem;font-size:.95rem}
+  #opening .nick-shuffle{height:auto}
+  #opening .score-menu{margin-bottom:.45rem}
+  #opening #start{padding:.65rem 1rem}
+  #opening .group-cta{margin-top:.4rem;padding:.45rem 1.2rem}
+  #opening .home-links{margin-top:.4rem}
+  #opening .safety{margin-top:.4rem;padding:.3rem .5rem}
+}
