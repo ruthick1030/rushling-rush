@@ -71,9 +71,6 @@ html,body{overscroll-behavior:none}
 #groupsPanel .modal .hidden{display:none!important}
 
 /* Stick speed picker (touch devices only, start and pause screens) */
-@media (pointer:coarse){.stick-speed.only-touch{display:flex}}
-.stick-speed{align-items:center;justify-content:center;gap:.5rem;margin:.6rem auto 0;font-size:.85rem;font-weight:700;color:#e9eef2}
-.stick-speed select{padding:.4rem .6rem;border:1px solid #ffffff55;border-radius:.6rem;background:#10242bd9;color:#fff;font:inherit;font-size:.9rem}
 
 /* Groups dashboard: "Today's Expedition" (dist/groups.js renderBoard) */
 .gdash{margin:.9rem 0;padding:.9rem;border-radius:1rem;background:#14181d;border:1px solid #ffffff14;text-align:left}

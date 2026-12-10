@@ -191,7 +191,7 @@
     // is no longer much faster than left/right (about 270 vs 225 px/s on a 375x812 phone; up/down stays a little ahead of
     // creatures that chase you). The Stick speed setting scales it (gentle/normal/quick).
     const ease=1-Math.exp(-dt/.08);steer.x+=(stick.x-steer.x)*ease;steer.y+=(stick.y-steer.y)*ease;
-    if(Math.abs(steer.x)+Math.abs(steer.y)>.002){const u=U()*.56,m=stickSpeed();px=steer.x;py=steer.y;vx=px*Math.min(.6,u/W)*m;vy=py*Math.min(.58,u/H)*m;}
+    if(Math.abs(steer.x)+Math.abs(steer.y)>.002){const u=U()*.56;px=steer.x;py=steer.y;vx=px*Math.min(.6,u/W);vy=py*Math.min(.58,u/H);}
     // Zero gravity: steering pushes you along instead of moving you directly, you drift upward, and you keep gliding.
     const zg=eventNow()==='zerog'?eventLevel():0;if(zg){player.dx+=px*dt*.8*zg;player.dy+=(py*.8-.12)*dt*zg;}
     player.x=clamp(player.x+vx*dt*(1-.5*zg)+player.dx*dt,.10,.83);player.y=clamp(player.y+vy*dt*(1-.5*zg)+player.dy*dt,.21,.83);const damp=Math.exp(-dt*(9-6.5*zg));player.dx*=damp;player.dy*=damp;
@@ -878,12 +878,8 @@
   // you drag (a gentle curve: slow for small drags, full speed at about 56 px), for as long as the finger stays down. A quick tap without dragging dashes, and so
   // does a second finger while the first one steers, or the DASH button (#dashBtn); a dash goes the way the stick points.
   // Pause with the II button. With a mouse, a click dashes.
-  const STICK_R=50,STICK_DEAD=10,STICK_FULL=46,TAP_MS=220,TAP_MOVE=10,STICK_SPEEDS={gentle:.75,normal:1,quick:1.25};
-  function stickSpeed(){try{return STICK_SPEEDS[localStorage.getItem('rushborn-stick')]||1;}catch{return 1;}}
+  const STICK_R=50,STICK_DEAD=10,STICK_FULL=46,TAP_MS=220,TAP_MOVE=10;
   // Stick speed picker (start screen and pause screen, touch devices only); both stay in step.
-  const speedPicks=[...document.querySelectorAll('.stick-speed select')];
-  const syncSpeed=v=>speedPicks.forEach(p=>p.value=v);try{syncSpeed(localStorage.getItem('rushborn-stick')||'normal');}catch{syncSpeed('normal');}
-  speedPicks.forEach(p=>p.addEventListener('change',()=>{try{localStorage.setItem('rushborn-stick',p.value);}catch{}syncSpeed(p.value);}));
   const joy=$('#joy'),knob=$('#knob'),dashBtn=$('#dashBtn');
   function stickHome(){touchStart=null;clearKeys();if(joy){joy.style.left=joy.style.top='';joy.classList.remove('held');}if(knob)knob.style.transform='';}
   surface.addEventListener('pointerdown',e=>{
