@@ -1,0 +1,132 @@
+.record-option { display: block; margin: .85rem auto; font-size: .9rem; color: #e2edeb; }
+.record-option input { accent-color: #d2ff72; margin-right: .35rem; }
+#recordResult a { text-decoration: underline; }
+.intro-card a,.group-card a { color: #d2ff72; }
+.group-card { max-height: calc(100svh - 2rem); overflow-y: auto; }
+.group-card h2 { font-size: 2.2rem; }
+.group-fields { display: grid; grid-template-columns: 1fr auto; gap: .4rem; margin-top: 1rem; }
+.group-card input { min-width: 0; width: 100%; border: 1px solid #ffffff55; border-radius: .6rem; background: #0b1b27; color: white; padding: .65rem; font: inherit; font-size: 1rem; }
+.group-button { margin: 0; background: #ffffff18; }
+#groupCodeDisplay { overflow-wrap: anywhere; }
+#sound{font-size:.65rem}
+#hero{display:block;position:relative;inset:auto;z-index:auto;width:min(352px,100%);height:auto;aspect-ratio:320/200;margin:.2rem auto -.6rem}
+.nick{display:grid;grid-template-columns:1fr 1fr 4.2rem auto;gap:.35rem;margin-top:.35rem}
+.nick select,.group-pick select{min-width:0;width:100%;padding:.6rem .4rem;border:1px solid #ffffff55;border-radius:.6rem;background:#10242bd9;color:#fff;font:inherit;font-size:1rem}
+.nick-shuffle{display:grid;place-items:center;width:2.65rem;min-width:2.65rem;padding:0;border:1px solid #ffffff55;border-radius:.6rem;background:#ffffff18;color:#d2ff72}.nick-shuffle:active svg{transform:rotate(180deg);transition:transform .2s}
+.nick-own{display:block;box-sizing:border-box;width:100%;margin-top:.35rem;padding:.6rem .7rem;border:1px solid #ffffff55;border-radius:.6rem;background:#10242bd9;color:#fff;font:inherit;font-size:1rem}.nick-own::placeholder{color:#ffffffa0}.nick-own.bad{border-color:#ff8a7a;box-shadow:0 0 0 2px #ff8a7a55}.nick-own.ok{border-color:#b8f06a}
+.group-h{margin:1.1rem 0 0;font-size:.95rem;text-align:left}
+.group-pick{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}
+/* Group dashboard (today only): two rings, then a row per member with best score and worlds cleared. */
+@media(max-width:650px){#hero{width:min(320px,100%)}.nick{grid-template-columns:1fr 1fr 3.6rem 2.65rem}}/* Touch controls guide and iPhone fit (notch, home bar, no bounce or text selection while playing) */
+.controls-guide{display:grid;grid-template-columns:auto 1fr;gap:.8rem;align-items:center;margin:.7rem 0;padding:.7rem;border:1px solid #ffffff2a;border-radius:.8rem;background:#ffffff0d;text-align:left}
+.controls-guide .pad{display:grid;grid-template-columns:repeat(3,1.6rem);grid-auto-rows:1.6rem;gap:.15rem}
+.controls-guide .pad span{display:grid;place-items:center;border-radius:.4rem;background:#b8f06a22;color:#d7ff9e;font-weight:800}
+.controls-guide .pad i{border-radius:50%;margin:.25rem;background:radial-gradient(circle at 50% 40%,#fff 0 18%,#d7ff9e 20% 45%,#4f8f3a 47%)}
+.controls-guide ul{margin:0;padding-left:1rem;font-size:.8rem;line-height:1.35}
+.controls-guide li+li{margin-top:.15rem}
+.only-touch{display:none}
+@media (pointer:coarse){.only-touch{display:inline}.only-keys{display:none!important}}
+html,body{overscroll-behavior:none}
+.shell{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.shell input,.shell select{-webkit-user-select:text;user-select:text}
+.overlay{touch-action:pan-y;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
+.hud{padding-top:max(1.15rem,env(safe-area-inset-top));padding-left:max(1.5rem,env(safe-area-inset-left));padding-right:max(1.5rem,env(safe-area-inset-right))}
+.progress{margin-top:env(safe-area-inset-top)}
+@media(max-width:650px){.hud{padding-top:max(.8rem,env(safe-area-inset-top));padding-left:max(.8rem,env(safe-area-inset-left));padding-right:max(.8rem,env(safe-area-inset-right))}.controls-guide{grid-template-columns:1fr;justify-items:center}.controls-guide ul{font-size:.78rem}}
+/* iPhone app build (html.in-app, added by build-app.cjs): no server, so hide sign-in, groups, the shared leaderboard and run recording */
+.in-app .web-only,.in-app:not(.cloud-groups) #openGroups,.in-app:not(.cloud-groups) #pauseGroups,.in-app:not(.cloud-groups) #groupsPanel,.in-app #leaderStatus,.in-app #leaderboard,.in-app #levelTwo,.in-app .record-option,.in-app #recordResult{display:none!important}
+.safety{margin-top:.6rem;padding:.55rem .7rem;border:1px solid #ff8a7a66;border-radius:.6rem;background:#ff8a7a14}
+.toast { white-space: pre-line; text-align: center; width: max-content; max-width: 92vw; line-height: 1.35; }
+
+/* Start-screen title in a movie-poster style: big golden "Rushling Run" with "Sand to Sky" small underneath.
+   The font stack needs no download, so it also works in the offline iPhone app (Futura on iPhone, Outfit on the web). */
+.intro-card h1.movie-title, h1.movie-title { display: flex; flex-direction: column; align-items: center; margin: .5rem 0 .9rem; line-height: 1; letter-spacing: 0; font-size: inherit; }
+.mt-main { font-family: "Futura", "Avenir Next", "Outfit", system-ui, sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; font-size: clamp(2.5rem, 10vw, 5.4rem); letter-spacing: -.01em; padding: .04em .14em .02em; line-height: 1.02;
+  background: linear-gradient(180deg, #fff7d1 0%, #ffd966 42%, #ff9b3d 78%, #e0672a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 0 #7a3410) drop-shadow(0 4px 0 #4f220c) drop-shadow(0 10px 16px rgba(0, 0, 0, .5)); }
+.mt-sub { display: flex; align-items: center; gap: .7em; margin-top: .55rem; font-family: "DM Mono", ui-monospace, monospace; font-weight: 500; font-size: clamp(.8rem, 2.6vw, 1.15rem); letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: #bfe8ff; text-shadow: 0 2px 6px rgba(0, 0, 0, .55); }
+.mt-sub::before, .mt-sub::after { content: ""; width: 2.4em; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #bfe8ff); }
+.mt-sub::after { transform: scaleX(-1); }
+@media (max-width: 420px) { .logo { display: flex; align-items: center; white-space: normal; line-height: 1.1; max-width: 7.2rem; font-size: .7rem; letter-spacing: .06em; } .logo span { flex: none; } }
+/* Touch controls during a run (html.playing, set by game.js): a 360-degree thumb stick that jumps under the left thumb,
+   and a big DASH button for the right thumb. Shown only on touch screens. */
+.joy, .dash-btn { display: none; position: absolute; z-index: 6; touch-action: none; -webkit-user-select: none; user-select: none; }
+.joy { left: calc(1.4rem + env(safe-area-inset-left)); top: calc(100% - 10.5rem - env(safe-area-inset-bottom)); width: 8.5rem; height: 8.5rem; border-radius: 50%; background: radial-gradient(circle, rgba(16, 32, 45, .25), rgba(16, 32, 45, .5)); border: 2px solid rgba(210, 255, 114, .5); pointer-events: none; opacity: .35; transition: opacity .15s; }
+.joy.held { opacity: 1; }
+.joy i { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1ffc9, #d2ff72 55%, #9fd13f); box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+.dash-btn { right: calc(1.4rem + env(safe-area-inset-right)); bottom: calc(2.2rem + env(safe-area-inset-bottom)); width: 6.4rem; height: 6.4rem; border: 3px solid #f1ffc9; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f1ffc9, #d2ff72 60%, #9fd13f); color: #14240f; font: 900 1.2rem Outfit, system-ui, sans-serif; letter-spacing: .04em; box-shadow: 0 6px 16px rgba(0, 0, 0, .45); }
+.dash-btn:active { transform: scale(.94); }
+.dash-btn.cooling { opacity: .45; }
+/* Neither the stick nor the DASH button is drawn: the player drags anywhere to move and taps anywhere to dash.
+   #joy and #dashBtn stay in the page (hidden) so the code that measures the drag keeps working. */
+/* The GitHub Pages website runs groups on Cloudflare (build-site.cjs adds html.cloud-groups). */
+.cloud-only{display:none}.cloud-groups .cloud-only{display:block}
+.group-pick-one{width:100%;margin:.2rem 0 .4rem;padding:.6rem;border-radius:.6rem;background:#0b1b27;color:#fff;border:1px solid #ffffff55;font:inherit}
+/* Groups: a clear pill button with a people icon (start screen and pause menu). */
+.group-cta{display:flex;align-items:center;justify-content:center;gap:.5rem;width:auto;min-width:11rem;height:auto;margin:.7rem auto 0;padding:.75rem 1.4rem;border:2px solid #7cc8ff;border-radius:999px;background:#7cc8ff1f;color:#dff1ff;font-weight:800;font-size:1rem;letter-spacing:.02em;box-shadow:0 .4rem 1.4rem #7cc8ff22}
+.group-cta:hover,.group-cta:focus-visible{background:#7cc8ff33}
+.group-cta:active{transform:translateY(1px)}
+.group-cta svg{flex:none;color:#7cc8ff}
+/* .hidden only fades overlays; inside the groups panel hidden parts must take no space. */
+#groupsPanel .modal .hidden{display:none!important}
+
+/* Stick speed picker (touch devices only, start and pause screens) */
+@media (pointer:coarse){.stick-speed.only-touch{display:flex}}
+.stick-speed{align-items:center;justify-content:center;gap:.5rem;margin:.6rem auto 0;font-size:.85rem;font-weight:700;color:#e9eef2}
+.stick-speed select{padding:.4rem .6rem;border:1px solid #ffffff55;border-radius:.6rem;background:#10242bd9;color:#fff;font:inherit;font-size:.9rem}
+
+/* Groups dashboard: "Today's Expedition" (dist/groups.js renderBoard) */
+.gdash{margin:.9rem 0;padding:.9rem;border-radius:1rem;background:#14181d;border:1px solid #ffffff14;text-align:left}
+.gd-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.55rem}
+.gd-label{white-space:nowrap;font:600 .75rem "DM Mono",monospace;letter-spacing:.12em;color:#e9eef2}
+.gd-sub{margin:1rem 0 .45rem}
+.gd-reset{font:500 .66rem "DM Mono",monospace;color:#8b959f;white-space:nowrap}
+.gd-trail{position:relative;height:13rem;border-radius:.85rem;overflow:hidden;background:linear-gradient(90deg,#d49a61 0%,#c98b52 18%,#4f8a5a 32%,#3f7650 46%,#59627a 60%,#4a5470 72%,#2b3470 86%,#1b2150 100%)}
+.gd-trail::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 55%,#0006);pointer-events:none}
+.gd-path{position:absolute;left:0;right:0;bottom:1.55rem;width:100%;height:1.1rem;overflow:visible}
+.gd-path path{fill:none;stroke:#fff9;stroke-width:1.2;stroke-dasharray:2.2 2;vector-effect:non-scaling-stroke}
+.gd-stop{position:absolute;bottom:.25rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
+.gd-stop-icon{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:#0b1622cc;border:2px solid #ffffff55;font-size:1rem;line-height:1}
+.gd-stop-name{margin-top:.1rem;font:700 .58rem "DM Mono",monospace;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #000}
+.gd-av{--s:32px;position:relative;flex:none;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffffff2e,#0b162299);border:2px solid #ffffff40;overflow:hidden}
+.gd-av canvas{position:static;inset:auto;z-index:auto;width:118%;height:118%;margin-top:6%}
+.gd-av.you{border-color:#d2ff72;box-shadow:0 0 0 2px #d2ff7240}
+.gd-pin{position:absolute;transform:translateX(-50%);z-index:2;box-shadow:0 3px 8px #0008;animation:gd-bob 2.4s ease-in-out infinite}
+.gd-pin:nth-of-type(2n){animation-delay:-1.2s}
+@keyframes gd-bob{50%{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.gd-pin{animation:none}}
+.gd-more{position:absolute;transform:translateX(-50%);z-index:2;padding:.05rem .4rem;border-radius:999px;background:#0b1622;color:#fff;font:700 .65rem "DM Mono",monospace}
+.gd-empty{position:absolute;left:0;right:0;top:2.2rem;margin:0;padding:0 1rem;text-align:center;font-weight:800;font-size:.9rem;color:#fff;text-shadow:0 1px 3px #000;z-index:2}
+.gd-goal{margin-top:.8rem;padding:.7rem .75rem;border-radius:.75rem;background:#1d2228}
+.gd-goal-top{font-weight:800;font-size:.85rem;color:#fff}
+.gd-goal.done{background:linear-gradient(90deg,#2d4a1f,#1d2228);outline:1px solid #d2ff7266}
+.gd-bar{height:.6rem;margin:.45rem 0 .35rem;border-radius:999px;background:#2a3038;overflow:hidden}
+.gd-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffcf6b,#c6ff7a 35%,#5fd8ff 70%,#b9a8ff);transition:width .6s ease}
+.gd-goal-nums{font:500 .66rem "DM Mono",monospace;color:#9aa5ad}
+.gd-podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:.4rem;margin-top:.9rem}
+.gd-place{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center;min-width:0}
+.gd-place strong{max-width:100%;font-size:.72rem;color:#fff;overflow-wrap:anywhere;line-height:1.2}
+.gd-medal{font-size:1.1rem;line-height:1}
+.gd-pts{font-weight:800;font-size:.85rem;color:#d2ff72}
+.gd-step{width:100%;display:grid;place-items:center;border-radius:.5rem .5rem .2rem .2rem;font:700 .9rem "DM Mono",monospace;color:#0b1622}
+.gd-place.p1 .gd-step{height:3.2rem;background:linear-gradient(#ffe27a,#f3b53a)}
+.gd-place.p2 .gd-step{height:2.3rem;background:linear-gradient(#eef2f6,#b9c3cc)}
+.gd-place.p3 .gd-step{height:1.7rem;background:linear-gradient(#f2b98a,#c9814d)}
+.gd-list{display:grid;gap:.35rem}
+.gd-row{display:grid;grid-template-columns:1.1rem auto minmax(0,1fr) auto;align-items:center;gap:.5rem;padding:.55rem .6rem;border-radius:.65rem;background:#1d2228}
+.gd-row.you{outline:2px solid #d2ff72}
+.gd-row.idle{opacity:.6}
+.gd-rank{font:500 .8rem "DM Mono",monospace;color:#8b959f;text-align:center}
+.gd-who{min-width:0}
+.gd-who strong{display:block;font-size:.84rem;color:#fff;overflow-wrap:anywhere}
+.gd-who small{display:block;font-size:.66rem;color:#8b959f}
+.gd-badges{display:flex;flex-wrap:wrap;gap:.2rem;margin-top:.25rem}
+.gd-badge{display:grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:.45rem;background:#2a3038;font-size:.8rem;line-height:1}
+.gd-right{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+.gd-score{font-weight:800;font-size:.95rem;color:#d2ff72}
+.gd-dots{display:flex;gap:3px}
+.gd-dots i{width:.5rem;height:.5rem;border-radius:50%;background:#2a3038}
+.gd-dots i.on.w0{background:#ffcf6b}.gd-dots i.on.w1{background:#7fd36a}.gd-dots i.on.w2{background:#5fd8ff}.gd-dots i.on.w3{background:#b9a8ff}
+.gd-key{margin:.7rem 0 0;font-size:.66rem;line-height:1.6;color:#8b959f;text-align:center}
+.gd-share{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.gd-share button{margin:.3rem 0 0}
